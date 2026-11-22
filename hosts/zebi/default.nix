@@ -48,6 +48,7 @@
         piper.enable = true;
         obs.enable = true;
         mangohud.enable = true;
+        proton.enable = true;
       };
       browsers = {
         default = "firefox";
