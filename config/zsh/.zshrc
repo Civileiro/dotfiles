@@ -24,3 +24,7 @@ source $ZDOTDIR/keybinds.zsh
 if [ -n "${ZSH_DEBUGRC+1}" ]; then
     zprof
 fi
+
+if [ "${TERM}" = "xterm-kitty" ]; then
+    alias ssh="kitten ssh"
+fi
