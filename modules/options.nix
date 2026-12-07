@@ -1,15 +1,35 @@
 {
   self,
   config,
-  options,
   lib,
   ...
 }:
 with lib;
 {
+  imports = [
+    # user -> users.users.${config.username}
+    (mkAliasOptionModule [ "user" ] [ "users" "users" config.username ])
+
+    # home.file         ->  home-manager.users.${config.username}.home.file
+    (mkAliasOptionModule [ "home" "file" ] [ "home-manager" "users" config.username "home" "file" ])
+
+    # home.config.file  ->  home-manager.users.${config.username}.xdg.configFile
+    (mkAliasOptionModule
+      [ "home" "config" "file" ]
+      [ "home-manager" "users" config.username "xdg" "configFile" ]
+    )
+
+    # home.data.file    ->  home-manager.users.${config.username}.xdg.dataFile
+    (mkAliasOptionModule
+      [ "home" "data" "file" ]
+      [ "home-manager" "users" config.username "xdg" "dataFile" ]
+    )
+
+    # env    ->  environment.sessionVariables
+    (mkAliasOptionModule [ "env" ] [ "environment" "sessionVariables" ])
+  ];
   options = with types; {
-    # Alias for users.users.${config.user.name}
-    user = my.mkOpt attrs { };
+    username = my.mkOpt str "civi";
 
     # Aliases for dotfiles directories
     dotfiles = {
@@ -22,79 +42,61 @@ with lib;
 
     # Aliases for common directories
     home = {
-      file = my.mkOpt' attrs { } "Files to place directly in $HOME";
       path = my.mkConst str config.user.home;
       config = {
-        file = my.mkOpt' attrs { } "Files to place in $XDG_CONFIG_HOME";
-        path = my.mkConst str config.home-manager.users.${config.user.name}.xdg.configHome;
+        path = my.mkConst str config.home-manager.users.${config.username}.xdg.configHome;
       };
       data = {
-        file = my.mkOpt' attrs { } "Files to place in $XDG_DATA_HOME";
-        path = my.mkConst str config.home-manager.users.${config.user.name}.xdg.dataHome;
+        path = my.mkConst str config.home-manager.users.${config.username}.xdg.dataHome;
       };
       cache = {
-        path = my.mkConst str config.home-manager.users.${config.user.name}.xdg.cacheHome;
+        path = my.mkConst str config.home-manager.users.${config.username}.xdg.cacheHome;
       };
     };
-
-    env = my.mkOpt' attrs { } "System environment variables";
 
     # Modules to be imported by home-manager
     hmModules = my.mkOpt (listOf anything) [ ];
   };
 
   config = {
-    user =
-      let
-        name =
-          assert lib.assertMsg (
-            !elem self.user [
-              ""
-              "root"
-            ]
-          ) "user cannot be empty or root";
-          self.user;
-      in
+    assertions = [
       {
-        inherit name;
-        description = name;
-        isNormalUser = true;
-        home = "/home/${name}";
-        extraGroups = [ "wheel" ];
-        uid = 1000;
-      };
+        assertion =
+          !elem config.username [
+            ""
+            "root"
+          ];
+        message = "user cannot be empty or root";
+      }
+    ];
+    user = {
+      description = "default user";
+      isNormalUser = true;
+      home = "/home/${config.username}";
+      extraGroups = [ "wheel" ];
+      uid = 1000;
+    };
     home-manager = {
       useGlobalPkgs = true;
       useUserPackages = true;
 
-      #   home.file        ->  home-manager.users.civi.home.file
-      #   home.config.file  ->  home-manager.users.civi.xdg.configFile
-      #   home.data.file    ->  home-manager.users.civi.xdg.dataFile
-
-      users.${config.user.name} = {
+      users.${config.username} = {
         home = {
-          username = config.user.name;
-          homeDirectory = config.user.home;
-          file = lib.mkAliasDefinitions options.home.file;
+          username = config.username;
+          homeDirectory = config.home.path;
           # Necessary for home-manager to work with flakes, otherwise it will
           # look for a nixpkgs channel.
           stateVersion = config.system.stateVersion;
-        };
-        xdg = {
-          configFile = mkAliasDefinitions options.home.config.file;
-          dataFile = mkAliasDefinitions options.home.data.file;
         };
         imports = config.hmModules;
       };
     };
 
-    users.users.${config.user.name} = mkAliasDefinitions options.user;
-
     nix.settings =
       let
         users = [
           "root"
-          config.user.name
+          config.username
         ];
       in
       {
@@ -109,7 +111,5 @@ with lib;
       "$XDG_BIN_HOME"
       "$PATH"
     ];
-
-    environment.sessionVariables = mkAliasDefinitions options.env;
   };
 }

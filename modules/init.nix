@@ -94,7 +94,7 @@ in
   environment.etc."current-packages".text =
     with builtins;
     let
-      packages = config.environment.systemPackages ++ config.users.users.${config.user.name}.packages;
+      packages = config.environment.systemPackages ++ config.user.packages;
       packageNames = map (p: "${p.name}") packages;
       sortedUnique = sort lessThan (lib.unique packageNames);
       formatted = concatStringsSep "\n" sortedUnique;

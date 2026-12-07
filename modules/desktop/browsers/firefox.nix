@@ -14,7 +14,7 @@ in
 {
   options.modules.desktop.browsers.firefox = with types; {
     enable = mkEnableOption "Firefox";
-    profileName = my.mkOpt types.str config.user.name;
+    profileName = my.mkOpt types.str config.username;
 
     settings =
       my.mkOpt'
