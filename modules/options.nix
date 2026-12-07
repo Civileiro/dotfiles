@@ -31,6 +31,8 @@ with lib;
   options = with types; {
     username = my.mkOpt str "civi";
 
+    legacyBoot = my.mkOpt' bool false "Use Legacy Boot (BIOS) instead of UEFI";
+
     # Aliases for dotfiles directories
     dotfiles = {
       dir = my.mkOpt path self.root;
@@ -57,59 +59,16 @@ with lib;
     # Modules to be imported by home-manager
     hmModules = my.mkOpt (listOf anything) [ ];
   };
-
   config = {
     assertions = [
       {
         assertion =
-          !elem config.username [
+          !lib.elem config.username [
             ""
             "root"
           ];
         message = "user cannot be empty or root";
       }
-    ];
-    user = {
-      description = "default user";
-      isNormalUser = true;
-      home = "/home/${config.username}";
-      extraGroups = [ "wheel" ];
-      uid = 1000;
-    };
-    home-manager = {
-      useGlobalPkgs = true;
-      useUserPackages = true;
-
-      users.${config.username} = {
-        home = {
-          username = config.username;
-          homeDirectory = config.home.path;
-          # Necessary for home-manager to work with flakes, otherwise it will
-          # look for a nixpkgs channel.
-          stateVersion = config.system.stateVersion;
-        };
-        imports = config.hmModules;
-      };
-    };
-
-    nix.settings =
-      let
-        users = [
-          "root"
-          config.username
-        ];
-      in
-      {
-        trusted-users = users;
-        allowed-users = users;
-      };
-
-    # must already begin with pre-existing PATH. Also, can't use binDir here,
-    # because it contains a nix store path.
-    env.PATH = [
-      "$DOTFILES_BIN"
-      "$XDG_BIN_HOME"
-      "$PATH"
     ];
   };
 }

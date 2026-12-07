@@ -11,6 +11,30 @@ let
   nixpkgsPath = "${base}/nixpkgs";
 in
 {
+  user = {
+    description = "default user";
+    isNormalUser = true;
+    home = "/home/${config.username}";
+    extraGroups = [ "wheel" ];
+    uid = 1000;
+  };
+
+  home-manager = {
+    useGlobalPkgs = true;
+    useUserPackages = true;
+
+    users.${config.username} = {
+      home = {
+        username = config.username;
+        homeDirectory = config.home.path;
+        # Necessary for home-manager to work with flakes, otherwise it will
+        # look for a nixpkgs channel.
+        stateVersion = config.system.stateVersion;
+      };
+      imports = config.hmModules;
+    };
+  };
+
   environment = {
     systemPackages =
       with pkgs;
@@ -26,12 +50,19 @@ in
   env = {
     DOTFILES = config.dotfiles.dir;
     DOTFILES_BIN = config.dotfiles.binDir;
+    # must already begin with pre-existing PATH. Also, can't use binDir here,
+    # because it contains a nix store path.
+    PATH = [
+      "$DOTFILES_BIN"
+      "$XDG_BIN_HOME"
+      "$PATH"
+    ];
   };
 
   boot = {
     kernelPackages = pkgs.linuxPackages;
     loader = {
-      systemd-boot = {
+      ${if config.legacyBoot then "grub" else "systemd-boot"} = {
         enable = true;
         configurationLimit = 5;
       };
@@ -69,18 +100,28 @@ in
 
     registry.nixpkgs.flake = inputs.nixpkgs;
 
-    settings = {
-      nix-path = [
-        "nixpkgs=${nixpkgsPath}"
-        "/nix/var/nix/profiles/per-user/root/channels"
-      ];
-      auto-optimise-store = true;
-      experimental-features = [
-        "nix-command"
-        "flakes"
-      ];
-      download-buffer-size = 524288000; # 500MB
-    };
+    settings =
+      let
+        users = [
+          "root"
+          config.username
+        ];
+      in
+      {
+        trusted-users = users;
+        allowed-users = users;
+
+        nix-path = [
+          "nixpkgs=${nixpkgsPath}"
+          "/nix/var/nix/profiles/per-user/root/channels"
+        ];
+        auto-optimise-store = true;
+        experimental-features = [
+          "nix-command"
+          "flakes"
+        ];
+        download-buffer-size = 524288000; # 500MB
+      };
   };
 
   systemd.coredump.settings.Coredump = {
