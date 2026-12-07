@@ -95,6 +95,8 @@ in
 
   nixpkgs.config.allowUnfree = true;
 
+  zramSwap.enable = true;
+
   nix = {
     package = pkgs.nixVersions.stable;
 
