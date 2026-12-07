@@ -15,7 +15,6 @@
     shell = {
       zsh.enable = true;
       git.enable = true;
-      tmux.enable = true;
     };
     editors = {
       default = "nvim";
