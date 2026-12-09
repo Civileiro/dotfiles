@@ -25,6 +25,7 @@ in
       (mkIf cfg.install typescript)
       (mkIf cfg.lsp.enable vscode-json-languageserver)
       (mkIf cfg.lsp.enable typescript-language-server)
+      (mkIf cfg.lsp.enable vscode-html-languageserver)
       (mkIf cfg.formatter.enable jq)
     ];
   };

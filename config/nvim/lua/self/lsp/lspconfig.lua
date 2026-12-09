@@ -99,6 +99,9 @@ vim.lsp.config("jsonls", {
   cmd = { "vscode-json-languageserver", "--stdio" },
 })
 
+-- HTML
+vim.lsp.config("html", {})
+
 -- WGSL
 vim.lsp.config("wgsl_analyzer", {})
 
