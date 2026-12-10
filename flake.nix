@@ -21,6 +21,20 @@
       url = "github:nix-community/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    disko = {
+      # Declarative disk partitioning
+      url = "github:nix-community/disko";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    agenix = {
+      url = "github:ryantm/agenix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    bad-idea = {
+      url = "git+ssh://git@github.com/Civileiro/bad-idea";
+      # url = "path:///home/civi/codes/py/bad-idea";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -57,6 +71,9 @@
             inputs.home-manager.nixosModules.home-manager
             inputs.blocklist.nixosModule
             inputs.nix-index-database.nixosModules.nix-index
+            inputs.disko.nixosModules.disko
+            inputs.agenix.nixosModules.default
+            inputs.bad-idea.nixosModules.default
             hostPath
           ]
           # All my personal modules
