@@ -19,3 +19,6 @@ vim.keymap.set("n", "<Leader>fg", leave_neotree_then(builtin.live_grep), {
 vim.keymap.set("n", "<Leader>gf", leave_neotree_then(builtin.git_files), {
   desc = "With only [G]it files, [F]ind contents with grep",
 })
+vim.keymap.set("n", "<Leader>gb", leave_neotree_then(builtin.git_branches), {
+  desc = "Search [G]it [B]ranches",
+})
