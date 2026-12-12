@@ -32,7 +32,7 @@ in
     sshKey
   ];
 
-  age.secrets.badidea-env.file = ./badidea.env.age;
+  age.secrets.badideaEnv.file = ./badidea.env.age;
 
   security = {
     sudo.wheelNeedsPassword = false;
@@ -49,10 +49,9 @@ in
   services = {
     neutralidea = {
       enable = true;
-      normalUsers = true;
       inherit neutralideaPort;
-      badideaEnvFile = config.age.secrets.badidea-env.path;
-      neutralideaEnvFile = config.age.secrets.badidea-env.path;
+      badideaEnvFile = config.age.secrets.badideaEnv.path;
+      neutralideaEnvFile = config.age.secrets.badideaEnv.path;
     };
     nginx = {
       enable = true;
