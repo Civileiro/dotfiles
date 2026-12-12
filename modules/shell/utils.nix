@@ -47,9 +47,7 @@ in
 
       home = "cd;clear";
 
-      eza = ''
-        eza --group-directories-first --git --icons --time=modified --time-style=relative --short-nix --mounts
-      '';
+      eza = "eza --group-directories-first --git --icons --time=modified --time-style=relative --short-nix --mounts";
       ls = "eza";
       l = "eza --all --long --header --group --smart-group";
       ll = "l --tree --level=1";
