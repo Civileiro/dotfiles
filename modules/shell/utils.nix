@@ -47,17 +47,18 @@ in
 
       home = "cd;clear";
 
-      eza = "eza --group-directories-first --git --icons --time=modified --time-style=relative";
+      eza = ''
+        eza --group-directories-first --git --icons --time=modified --time-style=relative --short-nix --mounts
+      '';
       ls = "eza";
-      ll = "eza -lhF";
-      l = "eza -ahlF";
+      l = "eza --all --long --header --group --smart-group";
+      ll = "l --tree --level=1";
+      lll = "l --tree --level=2";
+      llll = "l --tree --level=3";
 
       neofetch = "hyfetch -b fastfetch";
 
-      #  ns="nix-shell"
-      #  nixos-build="nixos-rebuild build --flake"
-      #  nixos-test="sudo nixos-rebuild test --flake"
-      #  nixos-switch="sudo nixos-rebuild switch --flake"
+      ns = "nix-shell";
     };
   };
 
