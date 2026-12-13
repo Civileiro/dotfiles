@@ -82,16 +82,6 @@ in
         };
       };
     })
-    (mkIf config.modules.shell.tmux.enable {
-      modules.shell.tmux.extraPlugins = [
-        {
-          plugin = pkgs.tmuxPlugins.catppuccin;
-          extraConfig = ''
-            set -g @catppuccin_flavour "${cfg.flavour}"
-          '';
-        }
-      ];
-    })
     (mkIf config.modules.desktop.terminal.alacritty.enable {
       modules.desktop.terminal.alacritty.configImports =
         let

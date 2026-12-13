@@ -71,7 +71,6 @@ in
           aerial-nvim # code outline window
           (optional devCfg.haskell.enable haskell-tools-nvim)
           (optional devCfg.rust.enable rustaceanvim)
-          (optional shellCfg.tmux.enable vim-tmux-navigator) # tmux integration
           # (optional terminalCfg.kitty.enable vim-kitty-navigator) # handled in kitty config
         ];
 
