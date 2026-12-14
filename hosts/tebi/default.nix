@@ -18,7 +18,6 @@ in
   modules = {
     shell = {
       zsh.enable = true;
-      git.enable = true;
     };
     services = {
       ssh.enable = true;
