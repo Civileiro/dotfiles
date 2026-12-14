@@ -14,7 +14,10 @@
     };
     shell = {
       zsh.enable = true;
-      git.enable = true;
+      git = {
+        enable = true;
+        pubKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMMdaJFz+nREtfyKudk86bZ5u5PvYiv76fSmdRMPLz90 Civileiro@zebi";
+      };
     };
     editors = {
       default = "nvim";
