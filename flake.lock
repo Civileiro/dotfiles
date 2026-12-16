@@ -28,11 +28,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797252812,
-        "narHash": "sha256-KwS4nn+UJUQZe5BCk3XiDR6T54TcOmHkFNIEe8LRPOI=",
+        "lastModified": 1797440229,
+        "narHash": "sha256-fl+1H2aPtBaiBacFvmNOK5wy1hGDwSpdCzDwkJQJVIk=",
         "ref": "refs/heads/master",
-        "rev": "a6edefc3ebb7dab868d91047cc5c2c4f9cfb2457",
-        "revCount": 465,
+        "rev": "941ba0268c39df25263e745dfca9da7a1623e5ac",
+        "revCount": 467,
         "type": "git",
         "url": "ssh://git@github.com/Civileiro/bad-idea"
       },
